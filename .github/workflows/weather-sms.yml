@@ -1,0 +1,36 @@
+name: Daily Weather SMS
+
+on:
+  schedule:
+    # Run at 7:00 AM EST (12:00 PM UTC) every day
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  send-weather-sms:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests python-dotenv twilio
+        
+    - name: Send Weather SMS
+      env:
+        CITY: ${{ secrets.CITY }}
+        TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+        TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+        TWILIO_FROM: ${{ secrets.TWILIO_FROM }}
+        WIFE_PHONE: ${{ secrets.WIFE_PHONE }}
+        MY_PHONE: ${{ secrets.MY_PHONE }}
+      run: |
+        python dailysms.py
