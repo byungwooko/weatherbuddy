@@ -24,6 +24,12 @@ jobs:
         python -m pip install --upgrade pip
         pip install requests python-dotenv twilio
         
+    - name: Test Weather Functionality
+      env:
+        CITY: ${{ secrets.CITY }}
+      run: |
+        python test_weather_only.py
+        
     - name: Send Weather SMS
       env:
         CITY: ${{ secrets.CITY }}
